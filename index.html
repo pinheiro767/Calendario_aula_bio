@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="pt-BR">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calendário Anual 2026 - Anatomia Humana - Ciências Biológicas</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+    :root{
+      --bg:#0f172a;
+      --card:#1e293b;
+      --text:#f1f5f9;
+      --muted:#94a3b8;
+      --line:#334155;
+      --head:#0ea5e9;
+      --aula:#dbeafe;
+      --prova:#fee2e2;
+      --revisao:#fef3c7;
+      --feriado:#fde68a;
+      --extra:#dcfce7;
+      --recesso:#fce7f3;
+      --accent:#10b981;
+    }
+
+    *{box-sizing:border-box}
+    html, body { height: 100%; }
+    body{
+      margin:0;
+      font-family: 'Outfit', Arial, sans-serif;
+      background:linear-gradient(135deg, #0f172a 0%, #1a1f36 50%, #0f172a 100%);
+      color:var(--text);
+      padding:24px;
+      overflow-y:auto;
+      min-height:100%;
+    }
+
+    .wrap{
+      max-width:1400px;
+      margin:0 auto;
+    }
+
+    .header-section{
+      background:linear-gradient(135deg, #0ea5e9 0%, #06b6d4 50%, #0891b2 100%);
+      border-radius:20px;
+      padding:40px 24px;
+      margin-bottom:32px;
+      box-shadow:0 20px 60px rgba(14, 165, 233, 0.2);
+      position:relative;
+      overflow:hidden;
+    }
+
+    .header-section::before{
+      content:'';
+      position:absolute;
+      top:-50%;
+      right:-10%;
+      width:400px;
+      height:400px;
+      background:radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+      border-radius:50%;
+    }
+
+    .header-content{
+      position:relative;
+      z-index:1;
+    }
+
+    h1{
+      margin:0 0 12px;
+      text-align:center;
+      color:#ffffff;
+      font-size:32px;
+      font-weight:800;
+      letter-spacing:-0.5px;
+    }
+
+    .subtitle{
+      text-align:center;
+      color:rgba(255,255,255,0.95);
+      margin-bottom:0;
+      line-height:1.6;
+      font-size:14px;
+    }
+
+    .controls{
+      display:flex;
+      justify-content:center;
+      gap:12px;
+      margin-top:24px;
+      flex-wrap:wrap;
+    }
+
+    .btn-print{
+      background:#ffffff;
+      color:#0ea5e9;
+      border:none;
+      padding:10px 20px;
+      border-radius:8px;
+      font-weight:700;
+      font-size:14px;
+      cursor:pointer;
+      transition:all 0.3s ease;
+      box-shadow:0 4px 12px rgba(0,0,0,0.15);
+      display:flex;
+      align-items:center;
+      gap:8px;
+    }
+
+    .btn-print:hover{
+      transform:translateY(-2px);
+      box-shadow:0 6px 20px rgba(0,0,0,0.25);
+    }
+
+    .btn-print:active{
+      transform:translateY(0);
+    }
+
+    .legend{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      justify-content:center;
+      margin-bottom:32px;
+      background:rgba(30, 41, 59, 0.6);
+      backdrop-filter:blur(10px);
+      padding:20px;
+      border-radius:16px;
+      border:1px solid rgba(148, 163, 184, 0.2);
+    }
+
+    .legend-item{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      background:rgba(51, 65, 85, 0.4);
+      border:1px solid rgba(148, 163, 184, 0.3);
+      border-radius:999px;
+      padding:8px 12px;
+      font-size:12px;
+      transition:all 0.3s ease;
+    }
+
+    .legend-item:hover{
+      background:rgba(148, 163, 184, 0.15);
+    }
+
+    .dot{
+      width:12px;
+      height:12px;
+      border-radius:50%;
+      border:1px solid rgba(255,255,255,.2);
+    }
+
+    .ano{
+      display:grid;
+      grid-template-columns:repeat(2, 1fr);
+      gap:20px;
+    }
+
+    .mes{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:16px;
+      overflow:hidden;
+      box-shadow:0 20px 60px rgba(0,0,0,0.3);
+      transition:all 0.3s ease;
+    }
+
+    .mes:hover{
+      box-shadow:0 25px 70px rgba(14, 165, 233, 0.15);
+      border-color:#0ea5e9;
+      transform:translateY(-4px);
+    }
+
+    .mes-header{
+      background:linear-gradient(135deg, #334155 0%, #1e293b 100%);
+      color:#0ea5e9;
+      padding:16px 20px;
+      font-weight:700;
+      font-size:18px;
+      border-bottom:2px solid #0ea5e9;
+      text-transform:uppercase;
+      letter-spacing:0.5px;
+    }
+
+    .weekdays, .days{
+      display:grid;
+      grid-template-columns:repeat(7, 1fr);
+    }
+
+    .weekday{
+      padding:12px 6px;
+      text-align:center;
+      font-size:11px;
+      font-weight:800;
+      color:#0ea5e9;
+      background:rgba(14, 165, 233, 0.08);
+      border-bottom:2px solid var(--line);
+      border-right:1px solid var(--line);
+      text-transform:uppercase;
+      letter-spacing:0.3px;
+    }
+
+    .weekday:last-child{border-right:none}
+
+    .day{
+      min-height:120px;
+      border-right:1px solid var(--line);
+      border-bottom:1px solid var(--line);
+      padding:8px;
+      background:linear-gradient(135deg, rgba(30,41,59,0.8) 0%, rgba(30,41,59,0.5) 100%);
+      transition:all 0.2s ease;
+    }
+
+    .day:hover{
+      background:linear-gradient(135deg, rgba(30,41,59,0.95) 0%, rgba(30,41,59,0.8) 100%);
+      border-color:#0ea5e9;
+    }
+
+    .day:nth-child(7n){border-right:none}
+    .day.empty{background:rgba(15,23,42,0.3)}
+
+    .date{
+      font-size:12px;
+      font-weight:800;
+      margin-bottom:6px;
+      color:#0ea5e9;
+      text-transform:uppercase;
+      letter-spacing:0.5px;
+    }
+
+    .event{
+      font-size:11px;
+      line-height:1.35;
+      padding:5px 7px;
+      border-radius:6px;
+      margin-bottom:4px;
+      border:1px solid rgba(0,0,0,.2);
+      word-break:break-word;
+      background:rgba(255,255,255,0.1);
+      color:var(--text);
+      backdrop-filter:blur(5px);
+    }
+
+    .aula{
+      background:rgba(219, 234, 254, 0.25);
+      border-color:rgba(30, 144, 255, 0.5);
+      color:#90caf9;
+    }
+
+    .prova{
+      background:rgba(254, 226, 226, 0.25);
+      border-color:rgba(255, 67, 67, 0.5);
+      color:#ef9a9a;
+      font-weight:700;
+    }
+
+    .revisao{
+      background:rgba(254, 243, 199, 0.25);
+      border-color:rgba(255, 193, 7, 0.5);
+      color:#fff59d;
+    }
+
+    .feriado{
+      background:rgba(253, 230, 138, 0.25);
+      border-color:rgba(255, 193, 7, 0.5);
+      color:#ffeb3b;
+    }
+
+    .extra{
+      background:rgba(220, 252, 231, 0.25);
+      border-color:rgba(34, 197, 94, 0.5);
+      color:#86efac;
+    }
+
+    .recesso{
+      background:rgba(252, 231, 243, 0.25);
+      border-color:rgba(236, 72, 153, 0.5);
+      color:#f472b6;
+    }
+
+    @media (max-width: 1100px){
+      .ano{grid-template-columns:1fr}
+    }
+
+    @media print{
+      body{
+        padding:12px;
+        background:#ffffff;
+      }
+      .header-section{display:none}
+      .controls{display:none}
+      .legend{display:none}
+      .mes{
+        box-shadow:none;
+        page-break-inside:avoid;
+        margin-bottom:16px;
+        background:#ffffff;
+      }
+      .mes-header{
+        background:#f3f4f6;
+        color:#000;
+      }
+      .day{
+        background:#ffffff;
+        min-height:100px;
+      }
+      .weekday{
+        background:#f9fafb;
+        color:#000;
+      }
+      .date{color:#000}
+      .event{
+        background:rgba(0,0,0,0.03);
+        color:#000;
+      }
+      .aula{background:rgba(219, 234, 254, 0.4)}
+      .prova{background:rgba(254, 226, 226, 0.4)}
+      .revisao{background:rgba(254, 243, 199, 0.4)}
+      .feriado{background:rgba(253, 230, 138, 0.4)}
+      .extra{background:rgba(220, 252, 231, 0.4)}
+      .recesso{background:rgba(252, 231, 243, 0.4)}
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="https://cdn.tailwindcss.com/3.4.17" type="text/javascript"></script>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body>
+  <div class="wrap">
+   <div class="header-section">
+    <div class="header-content">
+     <h1 id="discipline-title">Disciplina de Anatomia</h1>
+     <div class="subtitle">
+      <span id="course-name">Ciências Biológicas – UEM 2026</span><br>
+       1º semestre (mar–jun): terças-feiras, 19h30 às 21h10 • 2º semestre (jul–dez): segundas 19h30–20h20 e terças 19h30–21h10
+     </div>
+     <div class="controls"><button class="btn-print" onclick="window.print()">📄 Imprimir PDF</button>
+     </div>
+    </div>
+   </div>
+   <div class="legend">
+    <div class="legend-item"><span class="dot" style="background:#dbeafe"></span> Aula
+    </div>
+    <div class="legend-item"><span class="dot" style="background:#dcfce7"></span> Aula extra (segunda)
+    </div>
+    <div class="legend-item"><span class="dot" style="background:#fee2e2"></span> Prova
+    </div>
+    <div class="legend-item"><span class="dot" style="background:#fef3c7"></span> Revisão
+    </div>
+    <div class="legend-item"><span class="dot" style="background:#fde68a"></span> Feriado
+    </div>
+    <div class="legend-item"><span class="dot" style="background:#fce7f3"></span> Recesso
+    </div>
+   </div>
+   <div id="calendar" class="ano"></div>
+  </div>
+  <script>
+    const monthNames = [
+      "Janeiro","Fevereiro","Março","Abril","Maio","Junho",
+      "Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"
+    ];
+
+    const weekdays = ["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"];
+
+    const events = {
+      // FERIADOS / RECESSOS
+      "2026-04-03":[{type:"feriado", text:"Paixão de Cristo"}],
+      "2026-04-04":[{type:"recesso", text:"Recesso acadêmico"}],
+      "2026-04-05":[{type:"feriado", text:"Páscoa"}],
+      "2026-04-20":[{type:"recesso", text:"Recesso acadêmico"}],
+      "2026-04-21":[{type:"feriado", text:"Tiradentes"}],
+      "2026-05-01":[{type:"feriado", text:"Dia do Trabalho"}],
+      "2026-05-02":[{type:"recesso", text:"Recesso acadêmico"}],
+      "2026-05-10":[{type:"feriado", text:"Aniversário de Maringá"}],
+      "2026-05-11":[{type:"feriado", text:"Reconhecimento da UEM"}],
+      "2026-06-04":[{type:"feriado", text:"Corpus Christi"}],
+      "2026-09-07":[{type:"feriado", text:"Independência do Brasil"}],
+      "2026-10-12":[{type:"feriado", text:"Nossa Senhora Aparecida"}],
+      "2026-11-02":[{type:"feriado", text:"Finados"}],
+      "2026-11-15":[{type:"feriado", text:"Proclamação da República"}],
+      "2026-11-20":[{type:"feriado", text:"Consciência Negra"}],
+      "2026-11-21":[{type:"recesso", text:"Recesso acadêmico"}],
+      "2026-12-25":[{type:"feriado", text:"Natal"}],
+
+      // 1º SEMESTRE - TERÇAS (19h30–21h10)
+      "2026-03-10":[{type:"aula", text:"19h30–21h10 • Apresentação da disciplina"}],
+      "2026-03-17":[{type:"aula", text:"19h30–21h10 • Introdução ao estudo da Anatomia (T)"}],
+      "2026-03-24":[{type:"aula", text:"19h30–21h10 • Sistema esquelético: generalidades (T)"}],
+      "2026-03-31":[{type:"aula", text:"19h30–21h10 • Sistema esquelético (P): ossos"}],
+
+      "2026-04-07":[{type:"aula", text:"19h30–21h10 • Sistema esquelético (T/P): membros"}],
+      "2026-04-14":[{type:"aula", text:"19h30–21h10 • Sistema articular (T): generalidades"}],
+      "2026-04-28":[{type:"aula", text:"19h30–21h10 • Sistema articular (T): sinoviais"}],
+
+      "2026-05-05":[{type:"aula", text:"19h30–21h10 • Sistema articular (P): sinoviais"}],
+      "2026-05-12":[{type:"aula", text:"19h30–21h10 • Sistema muscular (T)"}],
+      "2026-05-19":[{type:"aula", text:"19h30–21h10 • Sistema muscular (P): membros"}],
+      "2026-05-26":[{type:"aula", text:"19h30–21h10 • Sistema muscular (P): tronco"}],
+
+      "2026-06-02":[{type:"revisao", text:"19h30–21h10 • Revisão prática"}],
+      "2026-06-09":[{type:"prova", text:"19h30–21h10 • 1ª PROVA"}],
+      "2026-06-16":[{type:"aula", text:"19h30–21h10 • Sistema nervoso (T): generalidades"}],
+      "2026-06-23":[{type:"aula", text:"19h30–21h10 • Sistema nervoso (T): medula e tronco"}],
+      "2026-06-30":[{type:"aula", text:"19h30–21h10 • Sistema nervoso (T): encéfalo"}],
+
+      // 2º SEMESTRE - SEGUNDA (19h30–20h20) E TERÇA (19h30–21h10)
+      "2026-07-07":[{type:"aula", text:"19h30–21h10 • Sistema nervoso (P)"}],
+      "2026-07-13":[{type:"extra", text:"19h30–20h20 • SNP (T)"}],
+      "2026-07-14":[{type:"aula", text:"19h30–21h10 • SNP (T/P)"}],
+      "2026-07-20":[{type:"extra", text:"19h30–20h20 • SNA (T)"}],
+      "2026-07-21":[{type:"aula", text:"19h30–21h10 • SNA (P)"}],
+      "2026-07-27":[{type:"extra", text:"19h30–20h20 • Revisão nervoso"}],
+      "2026-07-28":[{type:"prova", text:"19h30–21h10 • 2ª PROVA"}],
+
+      "2026-08-03":[{type:"extra", text:"19h30–20h20 • Circulatório (T): coração"}],
+      "2026-08-04":[{type:"aula", text:"19h30–21h10 • Circulatório (T): coração"}],
+      "2026-08-10":[{type:"extra", text:"19h30–20h20 • Circulatório (P)"}],
+      "2026-08-11":[{type:"aula", text:"19h30–21h10 • Vasos (T)"}],
+      "2026-08-17":[{type:"extra", text:"19h30–20h20 • Vasos (T/P)"}],
+      "2026-08-18":[{type:"aula", text:"19h30–21h10 • Linfático (T/P)"}],
+      "2026-08-24":[{type:"extra", text:"19h30–20h20 • Revisão circulatório"}],
+      "2026-08-25":[{type:"prova", text:"19h30–21h10 • 3ª PROVA"}],
+      "2026-08-31":[{type:"extra", text:"19h30–20h20 • Respiratório (T)"}],
+
+      "2026-09-01":[{type:"aula", text:"19h30–21h10 • Respiratório (T/P)"}],
+      "2026-09-07":[{type:"extra", text:"19h30–20h20 • Pulmões (T)"}],
+      "2026-09-08":[{type:"aula", text:"19h30–21h10 • Pulmões (P)"}],
+      "2026-09-14":[{type:"extra", text:"19h30–20h20 • Digestório (T): superior"}],
+      "2026-09-15":[{type:"aula", text:"19h30–21h10 • Digestório (T): superior"}],
+      "2026-09-21":[{type:"extra", text:"19h30–20h20 • Digestório (T): inferior"}],
+      "2026-09-22":[{type:"aula", text:"19h30–21h10 • Digestório (P)"}],
+      "2026-09-28":[{type:"extra", text:"19h30–20h20 • Revisão digestório"}],
+      "2026-09-29":[{type:"aula", text:"19h30–21h10 • Atividades de extensão"}],
+
+      "2026-10-05":[{type:"extra", text:"19h30–20h20 • Urinário (T)"}],
+      "2026-10-06":[{type:"aula", text:"19h30–21h10 • Urinário (P)"}],
+      "2026-10-12":[{type:"extra", text:"19h30–20h20 • Genital F (T)"}],
+      "2026-10-13":[{type:"aula", text:"19h30–21h10 • Genital F (T/P)"}],
+      "2026-10-19":[{type:"extra", text:"19h30–20h20 • Genital M (T)"}],
+      "2026-10-20":[{type:"prova", text:"19h30–21h10 • 4ª PROVA"}],
+      "2026-10-26":[{type:"extra", text:"19h30–20h20 • Revisão geral"}],
+      "2026-10-27":[{type:"aula", text:"19h30–21h10 • Revisão geral"}],
+
+      "2026-11-02":[{type:"extra", text:"19h30–20h20 • Síntese"}],
+      "2026-11-03":[{type:"aula", text:"19h30–21h10 • Síntese"}],
+      "2026-11-09":[{type:"extra", text:"19h30–20h20 • Preparação final"}],
+      "2026-11-10":[{type:"aula", text:"19h30–21h10 • Preparação final"}],
+      "2026-11-16":[{type:"revisao", text:"19h30–20h20 • Última revisão"}],
+      "2026-11-17":[{type:"prova", text:"19h30–21h10 • Prova substitutiva"}],
+      "2026-11-23":[{type:"extra", text:"19h30–20h20 • Encerramento"}],
+      "2026-11-24":[{type:"aula", text:"19h30–21h10 • Encerramento"}],
+
+      "2026-12-01":[{type:"prova", text:"19h30–21h10 • PROVA FINAL"}],
+      "2026-12-08":[{type:"revisao", text:"19h30–20h20 • Disponibilidade para dúvidas"}]
+    };
+
+    function formatKey(year, month, day){
+      return `${year}-${String(month).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
+    }
+
+    function createMonth(year, month){
+      const mes = document.createElement('section');
+      mes.className = 'mes';
+
+      const header = document.createElement('div');
+      header.className = 'mes-header';
+      header.textContent = `${monthNames[month - 1]} ${year}`;
+      mes.appendChild(header);
+
+      const week = document.createElement('div');
+      week.className = 'weekdays';
+      weekdays.forEach(w=>{
+        const el = document.createElement('div');
+        el.className = 'weekday';
+        el.textContent = w;
+        week.appendChild(el);
+      });
+      mes.appendChild(week);
+
+      const daysGrid = document.createElement('div');
+      daysGrid.className = 'days';
+
+      const firstDay = new Date(year, month - 1, 1);
+      const lastDay = new Date(year, month, 0).getDate();
+
+      let start = firstDay.getDay(); // 0 domingo ... 6 sábado
+      start = start === 0 ? 6 : start - 1; // segunda como primeiro dia
+
+      for(let i=0;i<start;i++){
+        const empty = document.createElement('div');
+        empty.className = 'day empty';
+        daysGrid.appendChild(empty);
+      }
+
+      for(let day=1; day<=lastDay; day++){
+        const key = formatKey(year, month, day);
+        const box = document.createElement('div');
+        box.className = 'day';
+
+        const date = document.createElement('div');
+        date.className = 'date';
+        date.textContent = day;
+        box.appendChild(date);
+
+        if(events[key]){
+          events[key].forEach(ev=>{
+            const item = document.createElement('div');
+            item.className = `event ${ev.type}`;
+            item.textContent = ev.text;
+            box.appendChild(item);
+          });
+        }
+
+        daysGrid.appendChild(box);
+      }
+
+      mes.appendChild(daysGrid);
+      return mes;
+    }
+
+    const calendar = document.getElementById('calendar');
+    for(let month=3; month<=12; month++){
+      calendar.appendChild(createMonth(2026, month));
+    }
+
+    // Element SDK init
+    const defaultConfig = {
+      discipline_title: 'Disciplina de Anatomia',
+      course_name: 'Ciências Biológicas – UEM 2026'
+    };
+
+    async function onConfigChange(config) {
+      const title = document.getElementById('discipline-title');
+      const course = document.getElementById('course-name');
+      
+      if (title) title.textContent = config.discipline_title || defaultConfig.discipline_title;
+      if (course) course.textContent = config.course_name || defaultConfig.course_name;
+    }
+
+    function mapToCapabilities(config) {
+      return {
+        recolorables: [],
+        borderables: [],
+        fontEditable: undefined,
+        fontSizeable: undefined
+      };
+    }
+
+    function mapToEditPanelValues(config) {
+      return new Map([
+        ['discipline_title', config.discipline_title || defaultConfig.discipline_title],
+        ['course_name', config.course_name || defaultConfig.course_name]
+      ]);
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9d99d8e8d0a70353',t:'MTc3MzA1Njg3Mi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
